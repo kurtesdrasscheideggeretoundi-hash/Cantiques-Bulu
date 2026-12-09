@@ -1,0 +1,130 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Cantiques – paroles, accords et voix</title>
+<style>
+:root{--bg:#eceee8;--fg:#1b1f1a;--card:#fff;--g:#0e5a1f;--y:#ffd400;--m:#8b1c3a;--p:#1f3a6e;--mut:#667066;--ln:#d6dad2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f140e;--fg:#e8ede5;--card:#182017;--g:#1a7a31;--m:#f29bb4;--p:#9bbcf7;--mut:#9aa59a;--ln:#2a3429}}
+:root[data-theme="dark"]{--bg:#0f140e;--fg:#e8ede5;--card:#182017;--g:#1a7a31;--m:#f29bb4;--p:#9bbcf7;--mut:#9aa59a;--ln:#2a3429}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,Roboto,Arial,sans-serif}
+header{background:var(--g);color:#fff;padding:14px 16px;font-size:20px;font-weight:700;display:flex;gap:12px;align-items:center}
+header a{color:#fff;text-decoration:none;font-size:24px}
+#app{max-width:720px;margin:0 auto}
+#q{width:calc(100% - 32px);margin:12px 16px;padding:12px;border:0;border-bottom:3px solid var(--g);background:transparent;color:var(--fg);font-size:18px}
+.it{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--ln);background:var(--card);cursor:pointer;text-decoration:none;color:inherit}
+.nb{min-width:46px;height:46px;border-radius:23px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.it small{color:var(--mut);display:block}
+#lyr{padding:12px 16px 250px;text-align:center}
+.st{margin:18px 0;text-align:center}.st .lb{font-weight:700;color:var(--g);margin-bottom:2px}
+.r{font-style:italic}.ln{margin:2px 0;line-height:1.6}
+.note{font-size:13px;color:var(--mut);margin:6px 0;text-align:center}
+#pl{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto}
+#pl label{margin-right:12px;font-size:15px;white-space:nowrap}
+#pl input[type=range]{width:100%}
+.row{display:flex;align-items:center;gap:10px;margin:4px 0}
+.row span{min-width:44px;font-size:14px;color:var(--mut)}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+button:disabled,input:disabled{opacity:.35}button{border:0;background:none;color:var(--fg);font-size:26px;padding:6px 14px;cursor:pointer}
+#pp{background:var(--g);color:#fff;border-radius:30px;width:64px;height:64px;font-size:26px}
+#app{padding-bottom:72px}#lyr{padding-bottom:330px!important}
+#nv{position:fixed;left:0;right:0;bottom:0;height:56px;background:var(--g);display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#nv a{color:#fff;text-decoration:none;font-size:26px;padding:8px 18px}#nv a.on{color:var(--y)}
+#pl{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+.go{display:flex;align-items:center;gap:12px;margin:12px 16px}.go input{flex:1;margin:0!important;width:auto!important}
+.bt{background:var(--g);color:#fff;border-radius:14px;font-size:18px;font-weight:700;padding:14px 20px}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 16px}
+.tl a{background:var(--g);color:#fff;border-radius:24px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.tl a i{font-style:normal;color:var(--y);font-size:48px;line-height:1}
+details{background:var(--card);border-bottom:1px solid var(--ln)}summary{font-size:22px;font-weight:700;padding:14px 16px;cursor:pointer}
+.ch{border:2px solid var(--g);color:var(--g);background:none;border-radius:30px;font-size:17px;font-weight:700;padding:10px 18px;margin:4px}.ch.on{background:var(--g);color:#fff}
+.x{font-size:24px}.msg{margin:12px 16px;color:var(--mut)}
+.au{text-align:right;padding-right:12%;font-style:italic;font-size:15px;color:var(--mut);margin-top:8px}
+body{touch-action:pan-x pan-y}#lyr{font-size:calc(16px*var(--z,1))}#lyr h2{font-size:1.5em}#lyr .note,#lyr .au{font-size:.85em}
+#bk{display:none}
+@media (orientation:landscape) and (max-height:520px){#h,#nv,#vc,#vt,#fv,#pa,#pl .row,#tm{display:none!important}#pl{top:0;left:auto;right:0;margin:0;width:64px;max-width:64px;padding:8px 0;display:flex;flex-direction:column;border-top:0;border-left:1px solid var(--ln);bottom:0!important}#pl .ctl{display:flex;flex-direction:column;justify-content:space-between;align-items:center;flex:1}#pl button{font-size:26px;padding:4px}#bk{display:block!important}#pp{width:52px;height:52px;font-size:22px}#lyr{padding:12px 84px 24px 16px!important}#app{padding-bottom:0}}
+.tb{display:flex;justify-content:center;margin:6px 0}
+#tg select{font-size:16px;padding:4px 8px;background:var(--card);color:var(--fg);border:1px solid var(--ln);border-radius:8px}
+.leg{display:flex;gap:16px;justify-content:center;font-size:.85em;margin:6px 0}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln);border-left:1px solid var(--ln);margin:8px 0}
+.mz{position:relative;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:16px 4px 8px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mz small{position:absolute;left:4px;top:2px;color:var(--mut);font-size:11px}
+.cm{color:var(--m);font-size:1.2em}.cp{color:var(--p);font-style:normal;font-weight:700;font-size:.95em}
+.w{display:inline-block;white-space:nowrap;margin-right:.4em}.s{display:inline-flex;flex-direction:column;vertical-align:bottom}
+.ln.ac{margin:16px 0;line-height:1.35}.cs{display:flex;gap:.5em;min-height:1.5em;font-weight:700;font-size:.85em;line-height:1.5;justify-content:center}
+.cs i{font-style:normal}.cs .m{color:var(--m)}.cs .p{color:var(--p);font-size:.9em}
+.cl{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;justify-content:safe center;-webkit-overflow-scrolling:touch}
+.ck{flex:none;padding:6px 14px;border:2px solid;border-radius:10px;font-weight:700;font-size:1.1em}.ck.m{color:var(--m);border-color:var(--m)}.ck.p{color:var(--p);border-color:var(--p)}
+</style></head><body><header id="h"></header><div id="app"></div><nav id="nv"><a href="#" data-k="">⌂</a><a href="#sommaire" data-k="sommaire">A↓</a><a href="#recherche" data-k="recherche">⌕</a><a href="#favoris" data-k="favoris">♡</a><a href="#playlist" data-k="playlist">♬</a></nav>
+
+<script>
+let D=[];const $=s=>document.querySelector(s),V=['S','A','T','B'],VN={S:'Soprano',A:'Alto',T:'Ténor',B:'Basse'};
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let tr=0,tab='t',NS=['Do','Do#','Ré','Ré#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],NF=['Do','Réb','Ré','Mib','Mi','Fa','Solb','Sol','Lab','La','Sib','Si'],QN=['','m','7','m7','dim'],sv=false,fav=LS('fav')||[],pl=LS('pl')||[],rep=LS('rep')||1,loop=!!LS('loop'),q=[],qi=0,auto=false;
+let ctx,gn={},nodes=new Set(),cur=null,ev=[],ei=0,timer,playing=false,pos=0,st0=0,fr0=0,spd=1,raf,on={S:1,A:1,T:1,B:1};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),byN=n=>D.find(c=>c.n===n);
+function stop(){clearInterval(timer);cancelAnimationFrame(raf);nodes.forEach(o=>{try{o.stop()}catch(e){}});nodes.clear();playing=false;const b=$('#pp');if(b)b.textContent='▶'}
+function mk(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();V.forEach(v=>{const g=ctx.createGain();g.gain.value=on[v]?.2:0;g.connect(ctx.destination);gn[v]=g})}ctx.resume()}
+function sched(){const now=ctx.currentTime,lim=fr0+(now-st0)*spd+1.2;
+while(ei<ev.length&&ev[ei][0]<lim){const[a,d,p,v]=ev[ei++];let s=st0+(a-fr0)/spd;if(s<now)s=now;const e=Math.max(s+.1,st0+(a+d-fr0)/spd)-.02,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*Math.pow(2,(p+tr-69)/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(1,s+.02);g.gain.setValueAtTime(1,Math.max(s+.02,e-.05));g.gain.linearRampToValueAtTime(0,e);o.connect(g);g.connect(gn[V[v]]);o.onended=()=>nodes.delete(o);nodes.add(o);o.start(s);o.stop(e+.01)}}
+function play(from){if(!cur||!cur.m)return;stop();mk();st0=ctx.currentTime+.1;fr0=from;ei=ev.findIndex(x=>x[0]>=from-.01);if(ei<0)ei=ev.length;playing=true;$('#pp').textContent='⏸';sched();timer=setInterval(sched,100);tick()}
+function tick(){pos=fr0+(ctx.currentTime-st0)*spd;if(pos>=cur.d+.3){stop();pos=0;upd();next();return}upd();raf=requestAnimationFrame(tick)}
+function next(){if(!q.length)return;qi++;if(qi>=q.length){if(loop)qi=0;else{q=[];return}}auto=true;history.replaceState(null,'','#c'+q[qi]);show(q[qi])}
+const fmt=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function upd(){const s=$('#sk');if(s){s.value=pos;$('#tp').textContent=fmt(pos)}}
+const items=a=>a.map(c=>'<a class="it" href="#c'+c.n+'"><span class="nb">'+c.n+'</span><span>'+esc(c.t)+'<small>'+esc(c.r)+(c.m?' · ♪ voix':'')+'</small></span></a>').join('');
+const page=(t,h,back)=>{$('#h').innerHTML=(back?'<a href="#">←</a>':'')+'<span>'+t+'</span>';$('#app').innerHTML=h;window.scrollTo(0,0)};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+function home(){page('Accueil','<div class="go"><input id="q" placeholder="Entrer un numéro" inputmode="numeric"><button class="bt" id="gb">GO ›</button></div><div class="msg" id="gm"></div><div class="tl"><a href="#favoris"><i>♡</i>Favoris</a><a href="#sommaire"><i>A↓</i>Sommaire</a><a href="#recherche"><i>⌕</i>Recherche</a><a href="#cantiques"><i>☰</i>Cantiques</a><a href="#playlist"><i>♬</i>Playlist</a><a href="#apropos"><i>ⓘ</i>À propos</a></div>');
+const g=()=>{const n=+$('#q').value;byN(n)?location.hash='c'+n:$('#gm').textContent='Cantique introuvable.'};$('#gb').onclick=g;$('#q').onkeydown=e=>{if(e.key==='Enter')g()}}
+function list(){page('Cantiques','<div id="ls">'+items(D)+'</div>',1)}
+function search(){page('Recherche','<input id="q" placeholder="Titre ou numéro" inputmode="search"><div id="ls"></div>',1);$('#q').oninput=()=>{const q=norm($('#q').value.trim());$('#ls').innerHTML=q?items(D.filter(c=>norm(c.t).includes(q)||String(c.n).startsWith(q))):''}}
+function som(){const g={};D.slice().sort((a,b)=>norm(a.t).localeCompare(norm(b.t))).forEach(c=>{const m=norm(c.t).match(/[A-Z]/),k=m?m[0]:'#';(g[k]=g[k]||[]).push(c)});page('Table alphabétique',Object.keys(g).sort().map(k=>'<details><summary>'+k+'</summary>'+items(g[k])+'</details>').join(''),1)}
+function favs(){const a=fav.map(byN).filter(Boolean);page('Favoris',a.length?items(a):'<div class="msg">Aucun favori. Touchez ♡ dans un cantique pour l\'ajouter.</div>',1)}
+function apropos(){page('À propos','<div class="msg">Recueil de cantiques avec lecture des voix (soprano, alto, ténor, basse) à partir de fichiers MIDI. Les cantiques sans MIDI s\'affichent sans lecture.</div>',1)}
+function plist(){const a=pl.map(byN).filter(Boolean);
+page('Ma playlist','<div class="go"><input id="q" placeholder="Numéro à ajouter" inputmode="numeric"><button class="bt" id="ad">Ajouter</button></div><div class="msg" id="gm">Répéter chaque chant</div><div style="padding:0 12px">'+[1,2,3].map(k=>'<button class="ch'+(rep===k?' on':'')+'" data-r="'+k+'">'+k+' fois</button>').join('')+'<button class="ch'+(loop?' on':'')+'" id="lp">⟳ Liste en boucle</button><button class="bt" id="ln" style="margin:4px">▶ Lancer</button></div><div>'+a.map(c=>'<div class="it"><a class="nb" href="#c'+c.n+'" style="text-decoration:none;color:#fff">'+c.n+'</a><span style="flex:1">'+esc(c.t)+'</span><button class="x" data-d="'+c.n+'">✕</button></div>').join('')+'</div>',1);
+$('#ad').onclick=()=>{const n=+$('#q').value;if(!byN(n))$('#gm').textContent='Cantique introuvable.';else{pl.push(n);SS('pl',pl);plist()}};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rep=+b.dataset.r;SS('rep',rep);plist()});$('#lp').onclick=()=>{loop=!loop;SS('loop',loop);plist()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{pl.splice(pl.indexOf(+b.dataset.d),1);SS('pl',pl);plist()});
+$('#ln').onclick=()=>{q=[];pl.forEach(n=>{const c=byN(n);if(c&&c.m)for(let k=0;k<rep;k++)q.push(n)});if(!q.length){$('#gm').textContent='Aucun cantique avec MIDI dans la playlist.';return}mk();qi=0;auto=true;history.replaceState(null,'','#c'+q[0]);show(q[0])}}
+function show(n){stop();const i=D.findIndex(c=>c.n===n);if(i<0)return home();cur=D[i];pos=0;spd=1;tr=0;const M=!!cur.m;
+ev=[];if(M)V.forEach((v,k)=>cur.m[v].forEach(x=>ev.push([x[0],x[1],x[2],k])));ev.sort((a,b)=>a[0]-b[0]);
+let h='<div id="lyr"><h2 style="margin:4px 0">'+esc(cur.t)+'</h2><div class="note">'+esc(cur.r)+'</div><div id="tg"></div>';
+h+='<div id="ly"></div>';
+if(cur.a)h+='<div class="au">'+esc(cur.a)+'</div>';
+h+='</div><div id="pl"><div id="vc"'+(sv?'':' hidden')+'>'+V.map(v=>'<label><input type="checkbox" data-v="'+v+'" '+(on[v]?'checked':'')+(M?'':' disabled')+'> '+VN[v]+'</label>').join('')+'<div class="row"><span>Vitesse</span><input id="sp" type="range" min="50" max="150" value="100"'+(M?'':' disabled')+'><span id="sv">100 %</span></div></div><div class="row"><span id="tp">0:00</span><input id="sk" type="range" min="0" max="'+(M?cur.d:1)+'" step="0.1" value="0"'+(M?'':' disabled')+'><span>'+(M?fmt(cur.d):'0:00')+'</span></div><div class="note" id="tm">'+(M?'':'Pas de fichier MIDI pour ce cantique.')+'</div><div class="ctl"><button id="bk">←</button><button id="pv"'+(i?'':' disabled')+'>‹</button><button id="vt">⊕</button><button id="fv">'+(fav.includes(n)?'♥':'♡')+'</button><button id="pp"'+(M?'':' disabled')+'>▶</button><button id="pa">♬+</button><button id="nx"'+(i<D.length-1?'':' disabled')+'>›</button></div></div>';
+page('Cantique '+cur.n,h,1);rtg();
+$('#bk').onclick=()=>history.back();$('#pv').onclick=()=>go(i-1);$('#vt').onclick=()=>{sv=!sv;$('#vc').hidden=!sv};$('#nx').onclick=()=>go(i+1);
+$('#fv').onclick=()=>{fav=fav.includes(n)?fav.filter(x=>x!==n):fav.concat(n);SS('fav',fav);$('#fv').textContent=fav.includes(n)?'♥':'♡'};
+$('#pa').onclick=()=>{pl.push(n);SS('pl',pl);$('#tm').textContent='Ajouté à la playlist.'};
+if(M){document.querySelectorAll('[data-v]').forEach(e=>e.onchange=()=>{on[e.dataset.v]=e.checked?1:0;if(gn[e.dataset.v])gn[e.dataset.v].gain.value=e.checked?.2:0});
+$('#pp').onclick=()=>playing?stop():play(pos);$('#sp').oninput=e=>{spd=e.target.value/100;$('#sv').textContent=e.target.value+' %';if(playing)play(pos)};$('#sk').oninput=e=>{pos=+e.target.value;$('#tp').textContent=fmt(pos);if(playing)play(pos)};
+if(auto){auto=false;play(0)}}}
+
+const FL=(k,j)=>(j?[5,10,3,8,1]:[2,7,0,5,10,3]).includes(((k%12)+12)%12);
+function cn(c){const f=FL(cur.k+tr,cur.j);return (f?NF:NS)[((c[0]+tr)%12+12)%12]+QN[c[1]]}
+const wd=w=>'<span class="w">'+w.map(y=>'<span class="s"><span class="cs">'+(y[1]?y[1].map(c=>'<i class="'+(c[2]?'p':'m')+'">'+cn(c)+'</i>').join(''):'')+'</span>'+esc(y[0])+'</span>').join('')+'</span>';
+function lyr(){let h='';for(const b of cur.b)h+='<div class="st">'+(b.l?'<div class="lb">'+esc(b.l)+'.</div>':'')+b.w.map(l=>'<div class="ln'+(b.k==='r'?' r':'')+'">'+esc(l)+'</div>').join('')+'</div>';$('#ly').innerHTML=h}
+function rtg(){const el=$('#tg');if(el)el.innerHTML='';lyr()}
+function go(i){q=[];if(D[i])location.hash='c'+D[i].n}
+function route(){const h=location.hash.slice(1),m=h.match(/^c(\d+)$/);stop();q=[];
+if(m)show(+m[1]);else({cantiques:list,recherche:search,sommaire:som,favoris:favs,playlist:plist,apropos:apropos}[h]||home)();
+document.querySelectorAll('#nv a').forEach(a=>a.classList.toggle('on',a.dataset.k===(m?'#':h)))}
+let z=LS('z')||1,d0=0,z0=1;const sz=v=>{z=Math.min(2.6,Math.max(.7,v));document.documentElement.style.setProperty('--z',z)};sz(z);
+const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+document.addEventListener('touchstart',e=>{if(e.touches.length===2&&e.target.closest('#lyr')){d0=dist(e);z0=z}},{passive:true});
+document.addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){e.preventDefault();sz(z0*dist(e)/d0)}},{passive:false});
+document.addEventListener('touchend',e=>{if(e.touches.length<2&&d0){d0=0;SS('z',z)}});
+
+const IDB=()=>new Promise((ok,ko)=>{const r=indexedDB.open('cb',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const idbGet=async k=>{const d=await IDB();return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})};
+const idbSet=async(k,v)=>{const d=await IDB();return new Promise(ok=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=()=>ok()})};
+async function derive(code,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.toUpperCase().replace(/[^A-Z0-9]/g,'')),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:300000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function decrypt(key,b){const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));const s=new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')));return JSON.parse(await s.text())}
+function lock(b,msg){$('#h').textContent='Cantiques Bulu';$('#nv').style.display='none';$('#app').innerHTML='<div style="text-align:center;padding:24px 16px"><img src="icon-192.png" alt="" style="width:150px;height:150px"><h2>Cantiques Bulu</h2><input id="cd" placeholder="Code d\'accès" autocomplete="off" autocapitalize="characters" style="width:100%;max-width:340px;margin:12px 0;padding:12px;font-size:18px;text-align:center;border:0;border-bottom:3px solid var(--g);background:transparent;color:var(--fg)"><br><button class="bt" id="ok">Ouvrir</button><div class="msg" id="lm">'+(msg||'')+'</div></div>';
+const go=async()=>{$('#lm').textContent='Vérification…';try{const k=await derive($('#cd').value,b.slice(0,16));D=await decrypt(k,b);await idbSet('key',k);$('#nv').style.display='';route()}catch(e){$('#lm').textContent='Code incorrect.'}};$('#ok').onclick=go;$('#cd').onkeydown=e=>{if(e.key==='Enter')go()}}
+async function boot(){try{navigator.serviceWorker&&navigator.serviceWorker.register('sw.js')}catch(e){}
+let b;try{b=new Uint8Array(await(await fetch('donnees.bin')).arrayBuffer())}catch(e){$('#app').innerHTML='<div class="msg">Impossible de charger les données. Vérifiez la connexion.</div>';return}
+try{const k=await idbGet('key');if(k){D=await decrypt(k,b);return route()}}catch(e){}
+lock(b)}
+addEventListener('hashchange',()=>{if(D.length)route()});boot();
+</script></body></html>
